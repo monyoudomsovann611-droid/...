@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Nary ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  body {
+    margin:0;
+    height:100vh;
+    background:black;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    font-family:Georgia, serif;
+    color:white;
+  }
+
+  /* main heart */
+  #bigHeart {
+    font-size:220px;
+    color:white;
+    text-shadow:0 0 30px white,0 0 60px pink;
+    animation:pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%{transform:scale(1)}
+    50%{transform:scale(1.1)}
+    100%{transform:scale(1)}
+  }
+
+  /* particle hearts */
+  .particle {
+    position:absolute;
+    color:#ff4d6d;
+    font-size:16px;
+    transition: all 1.5s ease;
+    user-select:none;
+  }
+
+  /* sparkles */
+  .spark {
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 2s infinite;
+  }
+
+  @keyframes twinkle {
+    0%,100%{opacity:0}
+    50%{opacity:1}
+  }
+
+  /* message */
+  .message {
+    margin-top:40px;
+    font-size:26px;
+    max-width:80%;
+    text-align:center;
+    opacity:0;
+    transition:opacity 3s;
+    white-space:pre-wrap;
+  }
+</style>
+</head>
+<body>
+
+<div id="bigHeart">🤍</div>
+<div id="message" class="message">
+I love you so much Nary ❤️
+
+You are my one and only.
+I love everything about you,
+and I will do anything to keep you around me.
+
+21 / 1 / 2026 🤍
+</div>
+
+<script>
+  // sparkles
+  for(let i=0; i<40; i++){
+    let s = document.createElement("div");
+    s.className = "spark";
+    s.style.left = Math.random()*100+"vw";
+    s.style.top = Math.random()*100+"vh";
+    s.style.animationDelay = Math.random()*2+"s";
+    document.body.appendChild(s);
+  }
+
+  // heart explosion and forming "NARY ❤️"
+  setTimeout(()=>{
+    const bigHeart = document.getElementById("bigHeart");
+    bigHeart.style.display = "none";
+
+    let particles = [];
+    const centerX = window.innerWidth / 2;
+    const centerY = window.innerHeight / 2;
+
+    for(let i=0; i<200; i++){
+      let p = document.createElement("div");
+      p.className = "particle";
+      p.innerHTML = "❤";
+      p.style.left = centerX + "px";
+      p.style.top = centerY + "px";
+      document.body.appendChild(p);
+      particles.push(p);
+
+      // random initial explosion
+      let angle = Math.random() * 2 * Math.PI;
+      let radius = Math.random() * 150 + 50;
+      p.style.left = centerX + Math.cos(angle)*radius + "px";
+      p.style.top = centerY + Math.sin(angle)*radius + "px";
+    }
+
+    // form text
+    const text = "NARY ❤️";
+    setTimeout(()=>{
+      const startX = centerX - (text.length * 20);
+      const startY = centerY - 10;
+      particles.forEach((p,i)=>{
+        if(i < text.length){
+          p.innerHTML = text[i];
+          p.style.left = startX + i*40 + "px";
+          p.style.top = startY + "px";
+          p.style.fontSize = "48px";
+          p.style.transition = "all 1.5s ease";
+        } else {
+          // fade out remaining hearts
+          p.style.opacity = 0;
+        }
+      });
+    },1500);
+  },4000);
+
+  // show message
+  setTimeout(()=>{
+    document.getElementById("message").style.opacity = 1;
+  },7000);
+</script>
+
+</body>
+</html>
